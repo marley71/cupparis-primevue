@@ -3,30 +3,28 @@
     <span class="p-float-label">
          <component :is="widgetConfig.type" :ref="field"
                     :conf="widgetConfig"></component>
-         <label :for="field">{{ labelInfo.label || '&nbsp;' }}{{ labelInfo.required }}</label>
+         <Label :field="field" :labelInfo="labelInfo" :widgetConfig="widgetConfig" />
      </span>
   </template>
   <template v-else>
 
-    <label class="labelRecord labelTop" :for="field"
-           v-if="labelInfo.position=='top'">
-      {{ labelInfo.label }} &nbsp;{{ labelInfo.required }}
-    </label>
+    <Label class="labelRecord labelTop" :field="field" :labelInfo="labelInfo" :widgetConfig="widgetConfig"
+           v-if="labelInfo.position=='top'" />
     <div class="">
       <component :is="widgetConfig.type" :ref="field" :conf="widgetConfig"></component>
     </div>
-    <label class="labelRecord labelBottom" :for="field"
-           v-if="labelInfo.position=='bottom'">
-      {{ labelInfo.label || '&nbsp;' }}{{ labelInfo.required }}
-    </label>
+    <Label class="labelRecord labelBottom" :field="field" :labelInfo="labelInfo" :widgetConfig="widgetConfig"
+           v-if="labelInfo.position=='bottom'" />
   </template>
 </template>
 
 <script>
 
+import Label from "./includes/Label.vue";
+
 export default {
   name: "v-record-widget",
-
+  components: {Label},
   props: {
     field: String,
     labelInfo: Object,
