@@ -26,7 +26,7 @@
           <component :is="widgetsConfig[field].type" :ref="'fields-'+field" :conf="widgetsConfig[field]"></component>
         </template>
 
-        <Textarea name="s_ai_query" v-model="s_ai_query" class="w-full mb-2" rows="3" :placeholder="basicSearchPlaceholder"/>
+        <Textarea name="s_ai_query" v-model="s_ai_query" class="w-full mb-2" rows="3" :placeholder="AISearchPlaceholder"/>
         <div class="col-span-12">
 
           <div class="flex flex-row justify-center my-2 gap-2">

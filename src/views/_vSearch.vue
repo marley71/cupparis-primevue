@@ -193,6 +193,11 @@ export default {
           this.conf.basicSearchPlaceholder :
           this.translate('app.search_placeholder');
     },
+    getAISearchPlaceholder() {
+      return this.conf.AISearchPlaceholder ?
+          this.conf.AISearchPlaceholder :
+          this.translate('app.ai_search_placeholder');
+    },
     /**
      * setta il valore speciale del campo s_basic_query
      */

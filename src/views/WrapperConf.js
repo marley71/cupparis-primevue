@@ -224,6 +224,9 @@ export default class WrapperConf {
         if (! ('basicSearchPlaceholder' in conf) ) {
             conf.basicSearchPlaceholder = null;
         }
+        if (! ('AISearchPlaceholder' in conf) ) {
+            conf.AISearchPlaceholder = null;
+        }
 
         if (! ('advancedFields' in conf) || !Array.isArray(conf.advancedFields) ) {
             conf.advancedFields = [];
@@ -236,7 +239,7 @@ export default class WrapperConf {
     vSearchAi(conf) {
         conf = this.vSearch(conf);
         conf.type = 'v-search-ai';
-        conf.basicSearchPlaceholder = conf.basicSearchPlaceholder || 'Chiedi qualcosa alla nostra IA...';
+        conf.AISearchPlaceholder = conf.AISearchPlaceholder || 'Chiedi qualcosa alla nostra IA...';
         console.log('vSearchAiConf',conf);
         return conf;
     }
