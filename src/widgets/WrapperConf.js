@@ -11,6 +11,7 @@ const defaultConf = () => {
         extraBind: {},
         type : 'w-input',
         label : '',
+        helpDescription : null,
         rules:'',
         customRules : {},
         rowType : '',
