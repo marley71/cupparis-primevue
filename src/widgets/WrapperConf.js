@@ -560,6 +560,12 @@ export default class WrapperConf {
         if (!conf.layout) {
             conf.layout = 'grid';
         }
+        if (!('showHeader' in conf)) {
+            conf.showHeader = true;
+        }
+        if (!('emptyMessage' in conf)) {
+            conf.emptyMessage = '';
+        }
         return conf;
     }
 

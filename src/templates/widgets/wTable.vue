@@ -1,12 +1,13 @@
 <template>
   <span>
-    <DataTable v-if="value || value.length > 0" :value="value">
+    <DataTable v-if="value && value.length > 0" :value="value" :showHeader="showHeader" >
       <Column v-for="column in getKeys()" :field="column" :key="column" :header="column">
         <template #body="slotProps">
           {{slotProps.data[column]}}
         </template>
       </Column>
     </DataTable>
+    <p v-else>{{ emptyMessage }}</p>
     <RulesErrors :errors="errors"></RulesErrors>
   </span>
 
