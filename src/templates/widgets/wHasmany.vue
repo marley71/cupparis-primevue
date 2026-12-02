@@ -37,6 +37,14 @@
         <!--                              <div class="sm:block hidden w-2.5 min-h-20" :class="'bg-green-500'">&nbsp;</div>-->
                                         <div
                                             class="flex items-center justify-start p-2 gap-4 hasmany-border rounded-xl w-full">
+                                            <HasmanySortButtons
+                                                v-if="isSortable()"
+                                                :position="index + 1"
+                                                :can-move-up="canMoveUp(index)"
+                                                :can-move-down="canMoveDown(index)"
+                                                @move-up="moveItemUp(index)"
+                                                @move-down="moveItemDown(index)"
+                                            />
                                             <Button class="mx-3 p-button-outlined p-button-danger" icon="fa fa-times"
                                                     @click="removeItem(dataKey)"></Button>
                                             <div class="grow px-2">
@@ -83,6 +91,14 @@
         <!--                              <div class="sm:block hidden w-2.5 min-h-20" :class="'bg-green-500'">&nbsp;</div>-->
                                         <div
                                             class="flex items-center justify-start p-2 gap-4 hasmany-border rounded-xl w-full">
+                                            <HasmanySortButtons
+                                                v-if="isSortable()"
+                                                :position="index + 1"
+                                                :can-move-up="canMoveUp(index)"
+                                                :can-move-down="canMoveDown(index)"
+                                                @move-up="moveItemUp(index)"
+                                                @move-down="moveItemDown(index)"
+                                            />
                                             <Button class="mx-3 p-button-outlined p-button-danger" icon="fa fa-times"
                                                     @click="removeItem(dataKey)"></Button>
                                             <div class="grow px-2">
@@ -125,6 +141,14 @@
                                     <div
                                         class="flex items-center justify-start p-2 gap-1 lg:gap-4 hasmany-border rounded-xl w-full"
                                         :class="severity ? ' hasmany-border-'+severity : ''">
+                                        <HasmanySortButtons
+                                            v-if="isSortable()"
+                                            :position="index + 1"
+                                            :can-move-up="canMoveUp(index)"
+                                            :can-move-down="canMoveDown(index)"
+                                            @move-up="moveItemUp(index)"
+                                            @move-down="moveItemDown(index)"
+                                        />
                                         <Button v-if="canRemoveItems()" class="mx-1 lg:mx-3 p-button-outlined p-button-danger min-w-[24px]" icon="fa fa-times"
                                                 @click="removeItem(dataKey)"></Button>
                                         <div class="grow px-2">
@@ -200,13 +224,14 @@
 <script>
 import _wHasmany from '@cupparis-lib/widgets/_wHasmany.vue'
 import RulesErrors from "./RulesErrors.vue";
+import HasmanySortButtons from "./HasmanySortButtons.vue";
 import cs from 'cupparis-primevue';
 
 export default {
 
   name: "wHasmany",
   extends: _wHasmany,
-  components: {RulesErrors},
+  components: {RulesErrors, HasmanySortButtons},
 
     methods: {
 
@@ -247,5 +272,19 @@ export default {
     text-align: center;
     background-color: white;
 
+}
+
+.hasmany-sort-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.hasmany-sort-buttons .hasmany-sort-btn {
+    width: 2rem;
+    min-width: 2rem;
+    height: 1.75rem;
+    padding: 0;
 }
 </style>

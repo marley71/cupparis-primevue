@@ -47,6 +47,16 @@ export default {
           console.log("CONFFFF",conf);
           conf.removeItems = true;
         }
+        if (conf.orderKey === undefined) {
+            conf.orderKey = conf.hasmanyConf.orderKey || null;
+        }
+        if (conf.sortable === undefined) {
+            conf.sortable = false;
+        }
+        if (conf.sortable && conf.orderKey && Array.isArray(conf.value) && conf.value.length > 1) {
+            conf.value = that._sortArrayByOrderKey(conf.value, conf.orderKey);
+            keys = that._generateArrayKeys(conf.value);
+        }
         conf.hasmanyConf.metadata = conf.relationConf || {};
         conf.vForKeys = keys;
         ///console.debug('hasmany_log',keys);
@@ -140,6 +150,11 @@ export default {
                     let keys = that._generateArrayKeys(val);
                     that.vForKeys = keys;
                     that.value = that.addDataKeyField(that.value);
+                    if (that.sortable && that.orderKey) {
+                        that.value = that._sortArrayByOrderKey(that.value, that.orderKey);
+                        that.vForKeys = that._generateArrayKeys(that.value);
+                    }
+                    that.syncOrderKey();
                     hasmanyRecordConfCache.delete(that);
                     hasmanyWidgetConfCache.delete(that);
                     //that.hasmanyValue = that.value;
@@ -157,6 +172,61 @@ export default {
         outOfLimitMessage() {
           console.log("LIMIT MESSAGE" , this.limitMessage);
             return this.limitMessage === null ? this.translate('app.limite-raggiunto') : this.limitMessage;
+        },
+        isSortable() {
+            return Boolean(this.sortable) && this.hasmanyType !== 'list';
+        },
+        _getItemCount() {
+            if (Array.isArray(this.vForKeys) && this.vForKeys.length > 0) {
+                return this.vForKeys.length;
+            }
+            return Array.isArray(this.value) ? this.value.length : 0;
+        },
+        canMoveUp(index) {
+            return this.isSortable() && index > 0;
+        },
+        canMoveDown(index) {
+            return this.isSortable() && index < this._getItemCount() - 1;
+        },
+        moveItemUp(index) {
+            if (!this.canMoveUp(index)) {
+                return;
+            }
+            this._reorderRecordItems(index, index - 1);
+        },
+        moveItemDown(index) {
+            if (!this.canMoveDown(index)) {
+                return;
+            }
+            this._reorderRecordItems(index, index + 1);
+        },
+        _reorderRecordItems(fromIndex, toIndex) {
+            const val = this.getValue();
+            const keys = [...this.vForKeys];
+            const item = val.splice(fromIndex, 1)[0];
+            const key = keys.splice(fromIndex, 1)[0];
+            val.splice(toIndex, 0, item);
+            keys.splice(toIndex, 0, key);
+            hasmanyRecordConfCache.delete(this);
+            hasmanyWidgetConfCache.delete(this);
+            this.value = val;
+            this.vForKeys = keys;
+            this.syncOrderKey();
+        },
+        syncOrderKey() {
+            if (!this.orderKey || !Array.isArray(this.value)) {
+                return;
+            }
+            for (let i = 0; i < this.value.length; i++) {
+                this.value[i][this.orderKey] = i;
+            }
+        },
+        _sortArrayByOrderKey(items, orderKey) {
+            return [...items].sort((a, b) => {
+                const left = parseInt(a?.[orderKey] ?? 0, 10);
+                const right = parseInt(b?.[orderKey] ?? 0, 10);
+                return left - right;
+            });
         },
         addItem(widgetValues) {
             let that = this;
@@ -195,6 +265,7 @@ export default {
                 that.vForKeys.push(that._getRandomKey());
                 console.debug('hasmany_log ',val);
                 that.value = val;
+                that.syncOrderKey();
                 //that.setValue(val);
             }
 
@@ -241,7 +312,8 @@ export default {
                 }
 
                 that.value = val;
-                    that.vForKeys = keys;
+                that.vForKeys = keys;
+                that.syncOrderKey();
             }
 
         },

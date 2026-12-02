@@ -222,6 +222,12 @@ export default class WrapperConf {
         conf.hasmanyConf.defaultWidgetType = 'w-input';
         conf.addButtonLabel = conf.addButtonLabel || null;
         conf.severity = conf.severity || 'info';
+        if (conf.orderKey === undefined) {
+            conf.orderKey = conf.hasmanyConf.orderKey || null;
+        }
+        if (conf.sortable === undefined) {
+            conf.sortable = false;
+        }
         return conf;
     }
     wSelectButton(conf) {
