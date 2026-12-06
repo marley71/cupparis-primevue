@@ -11,6 +11,7 @@ const defaultConf = () => {
         extraBind: {},
         type : 'w-input',
         label : '',
+        helpDescription : null,
         rules:'',
         customRules : {},
         rowType : '',
@@ -57,6 +58,13 @@ export default class WrapperConf {
         return conf;
     }
     wAutocomplete(conf) {
+        conf.addConf = conf.addConf || null;
+        if (! ('addButton' in conf) ) {
+            conf.addButton = false;
+        }
+        if (conf.addButton && !conf.addConf) {
+            conf.addConf = conf.foormName;  // se non e' stato specificato il nome del modello per l'aggiunta, uso il nome del foormName del widget
+        }
         conf.route = null;
         conf.suggestions = [];
         conf.autocompleteValue = conf.autocompleteValue || null;
@@ -64,28 +72,10 @@ export default class WrapperConf {
         conf.autocompleteParams = conf.autocompleteParams || null;
         conf.clearButton = conf.clearButton || false;
         conf.separator = conf.separator || ' ';
-        //console.log('referredData',conf.referredData);
-        // let __initialValue = function () {
-        //     let that = this;
-        //     //console.log('extra bind ',conf.extraBind['option-label'],conf);
-        //     if (conf.extraBind['option-label']) {
-        //         if (conf.extraBind['option-label'] instanceof  Function) {
-        //             return conf.extraBind['option-label'](conf.referredData);
-        //         }
-        //         return conf.referredData[conf.extraBind['option-label']];
-        //     }
-
-        //     return that.getAutocompleteLabel(conf.referredData);
-
-
-        //     //return conf.referredData['label'];
-        // }
-        // if (conf.referredData) {
-        //     // let label = 'label'
-        //     // conf.autocompleteValue  = conf.referredData[label]; //conf.referredData;
-        //     conf.autocompleteValue = that.__initialValue();
-        //     conf.suggestions = [conf.referredData];
-        // }
+        conf.addDialogConf = {
+            width : '80vw',
+            title : CrudCore.translate('app.add-item')
+        }
         return conf;
     }
 
@@ -168,6 +158,20 @@ export default class WrapperConf {
         //     let that = this;
         //     that.value = null;
         // };
+        conf.addConf = conf.addConf || null;
+        if (! ('addButton' in conf) ) {
+            conf.addButton = false;
+        }
+        if (conf.addButton && !conf.addConf) {
+            conf.addConf = conf.foormName;  // se non e' stato specificato il nome del modello per l'aggiunta, uso il nome del foormName del widget
+        }
+        conf.addDialogConf = {
+            width : '80vw',
+            title : CrudCore.translate('app.add-item')
+        }
+        // campi vengono usati nel modello per quando viene inserita una nuova opzione nel select
+        conf.optionKey = conf.optionKey || 'id';
+        conf.optionLabel = conf.optionLabel || 'label';
         return conf;
     }
 
@@ -218,6 +222,12 @@ export default class WrapperConf {
         conf.hasmanyConf.defaultWidgetType = 'w-input';
         conf.addButtonLabel = conf.addButtonLabel || null;
         conf.severity = conf.severity || 'info';
+        if (conf.orderKey === undefined) {
+            conf.orderKey = conf.hasmanyConf.orderKey || null;
+        }
+        if (conf.sortable === undefined) {
+            conf.sortable = false;
+        }
         return conf;
     }
     wSelectButton(conf) {
@@ -358,6 +368,20 @@ export default class WrapperConf {
         conf.filter = false;
         conf.has_filter = conf.has_filter || false;
         conf.value = value;
+        conf.addConf = conf.addConf || null;
+        if (! ('addButton' in conf) ) {
+            conf.addButton = false;
+        }
+        if (conf.addButton && !conf.addConf) {
+            conf.addConf = conf.foormName;  // se non e' stato specificato il nome del modello per l'aggiunta, uso il nome del foormName del widget
+        }
+        conf.addDialogConf = {
+            width : '80vw',
+            title : CrudCore.translate('app.add-item')
+        }
+        // campi vengono usati nel modello per quando viene inserita una nuova opzione nel select
+        conf.optionKey = conf.optionKey || 'id';
+        conf.optionLabel = conf.optionLabel || 'label';
         console.debug('multiselect conf',conf);
         return conf;
     }
@@ -535,6 +559,12 @@ export default class WrapperConf {
         // }
         if (!conf.layout) {
             conf.layout = 'grid';
+        }
+        if (!('showHeader' in conf)) {
+            conf.showHeader = true;
+        }
+        if (!('emptyMessage' in conf)) {
+            conf.emptyMessage = '';
         }
         return conf;
     }

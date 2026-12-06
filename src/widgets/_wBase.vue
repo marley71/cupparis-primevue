@@ -125,6 +125,9 @@ export default {
             switch (that.conf.type) {
                 case 'w-hasmany':
                     return that.$refs.wRef.getValue();
+                case 'w-select':
+                case 'w-swap-select':
+                    return CrudHelpers.normalizeSelectValue(that.value);
                 default:
                     return that.value;
             }
@@ -188,6 +191,10 @@ export default {
           this.domainValuesOrder = domainValuesOrder || Object.keys(domainValues);
           this.options = CrudHelpers.mapOptions(domainValues,domainValuesOrder);
           this.options_order = domainValuesOrder;
+      },
+      setExtraBind(extraBind) {
+        let eb = extraBind || {};
+        this.extraBind = Object.assign(this.extraBind,eb);
       }
     
 

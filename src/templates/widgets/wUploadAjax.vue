@@ -5,7 +5,7 @@
     <div class="flex items-center justify-start gap-4">
       <div class="ml-5">
         <div class="mt-3" v-if="fileInfo">
-          <template v-if="['image/png','image/jpeg'].indexOf(fileInfo.mimetype) >= 0">
+          <template v-if="['image/png','image/jpeg','image/svg+xml'].indexOf(fileInfo.mimetype) >= 0">
 
             <Image :src="dataImage(fileInfo)" alt="Image" width="100" preview />
 

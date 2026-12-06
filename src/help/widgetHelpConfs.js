@@ -32,6 +32,13 @@ export default {
         };
     },
 
+    wAutocompleteAddConf() {
+        let conf = this.wAutocompleteConf();
+        conf.addButton = true;
+        //onf.addConf = 'category';
+        return conf;
+    },
+
     wImage() {
         return {
             type : 'w-image',
@@ -128,6 +135,12 @@ export default {
             }
         };
     },
+    wSelectAddConf() {
+        let conf = this.wSelectConf();
+        conf.addButton = true;
+        conf.addConf = 'user';
+        return conf;
+    },
     wSelectButtonConf() {
         return {
             value: 20,
@@ -143,6 +156,7 @@ export default {
             }
         };
     },
+
 
     wCheckboxConf() {
         return {
@@ -361,6 +375,12 @@ export default {
                 console.log('change ' , this.getValue())
             }
         };
+    },
+    wMultiSelectAddConf() {
+        let conf = this.wMultiSelectConf();
+        conf.addButton = true;
+        conf.addConf = 'user';
+        return conf;
     },
     wSwapConf() {
         return {
