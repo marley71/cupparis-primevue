@@ -27,7 +27,7 @@
                 </div>
                 <template v-if="Object.keys(collectionActions).length > 0">
                   <div class="mt-5 lg:mt-0">
-                    <c-action :layout="actionsLayout" :conf="collectionActions"></c-action>
+                    <c-action class="c-action" :layout="actionsLayout" :conf="collectionActions"></c-action>
                   </div>
 
                 </template>
@@ -68,7 +68,7 @@
                 <Column v-if="getRecordActionsPosition() == 'start' && hasRecordActions()" :exportable="false"
                         :header="translate('app.actions')">
                   <template #body="slotProps">
-                    <c-action :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"></c-action>
+                    <c-action class="c-action" :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"></c-action>
                   </template>
                 </Column>
                 <Column v-for="(col) in getVisibleFields()" :field="col" :header="columnLabel(col)" :key="col"
@@ -81,7 +81,7 @@
                 <Column v-if="getRecordActionsPosition() == 'end' && hasRecordActions()" :exportable="false"
                         :header="translate('app.actions')">
                   <template #body="slotProps">
-                    <c-action :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]" :rowIndex="slotProps.index"></c-action>
+                    <c-action class="c-action" :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]" :rowIndex="slotProps.index"></c-action>
                   </template>
                 </Column>
 
@@ -130,7 +130,7 @@
                 <Column v-if="getRecordActionsPosition() == 'start' && hasRecordActions()" :exportable="false"
                         :header="translate('app.actions') + actionsRecordLayout">
                   <template #body="slotProps">
-                    <c-action :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"
+                    <c-action class="c-action" :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"
                               :layout="actionsRecordLayout" :menubar-title="actionsRecordLayoutTitle"></c-action>
                   </template>
                 </Column>
@@ -145,7 +145,7 @@
                 <Column v-if="getRecordActionsPosition() == 'end' && hasRecordActions()" :exportable="false"
                         :header="translate('app.actions')">
                   <template #body="slotProps">
-                    <c-action :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"
+                    <c-action class="c-action" :ref="'r'+slotProps.index" :conf="recordActionsConf[slotProps.index % getPerPage()]"
                               :layout="actionsRecordLayout" :menubar-title="actionsRecordLayoutTitle"></c-action>
                   </template>
                 </Column>
@@ -247,5 +247,7 @@ export default {
 
 }
 
-
+.c-action {
+  height: 30px !important;
+}
 </style>

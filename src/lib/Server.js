@@ -17,7 +17,14 @@ const Server = {};
  *
  * **/
 Server.getUrl = function (url) {
-    return Server.subdomain ? Server.subdomain + url : url;
+    if (Server.subdomain) {
+        return Server.subdomain + url;
+    }
+    const apiBase = import.meta.env.VITE_APP_TARGET;
+    if (import.meta.env.VITE_MOBILE && apiBase && typeof url === 'string' && url.charAt(0) === '/' && url.charAt(1) !== '/') {
+        return String(apiBase).replace(/\/$/, '') + url;
+    }
+    return url;
 };
 
 Server.getHearders = function () {
@@ -29,7 +36,7 @@ Server.getHearders = function () {
         auth = "Basic " + btoa(import.meta.env.VITE_HTTP_BASIC_AUTH) + ', ';
     }
     var bearer = '';
-    if (import.meta.env.VITE_TOKEN && !import.meta.env.PROD) {
+    if ( (import.meta.env.VITE_TOKEN && !import.meta.env.PROD)) {
 
         bearer = 'Bearer ' + import.meta.env.VITE_TOKEN;
         auth += bearer;
@@ -41,7 +48,7 @@ Server.getHearders = function () {
         }
         return headers;
     }
-    if (!import.meta.env.VITE_TOKEN && !import.meta.env.PROD) {
+    if ( (import.meta.env.VITE_MOBILE) || (!import.meta.env.VITE_TOKEN && !import.meta.env.PROD)){
         bearer = 'Bearer ' +  window.localStorage.getItem('token');
         auth += bearer;
         headers = {

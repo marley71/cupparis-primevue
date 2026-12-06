@@ -2,16 +2,16 @@
     <div>
             <template v-if="loaded">
       <slot name="header" :headerHelp="headerHelp" :headerHelpFile="headerHelpFile" :instance="instance">
-        <div v-if="headerHelp">{{ headerHelp }}</div>
-        <div v-if="headerHelpHtml" v-html="headerHelpHtml"></div>
+        <ion-note v-if="headerHelp" class="block px-4">{{ headerHelp }}</ion-note>
+        <ion-text v-if="headerHelpHtml" v-html="headerHelpHtml"></ion-text>
       </slot>
       <slot name="content" :value="value" :metadata="metadata" :widgetsConfig="widgetsConfig" :loaded="loaded"
             :recordActionsConf="recordActionsConf" :instance="instance">
         <div v-if="getTitleMsg()">
           <Divider align="center" class="actionsDivider">
-            <span class="p-tag text-white px-5">
-              {{ getTitleMsg() }}
-            </span>
+            <ion-chip class="px-5">
+                <ion-label>{{ getTitleMsg() }}</ion-label>
+            </ion-chip>
           </Divider>
         </div>
 
@@ -55,8 +55,7 @@
                     <template #legend>
                       {{ getGroupTitle(group) }}
                     </template>
-                    <div v-if="getGroupHeader(group)" v-html="getGroupHeader(group)">
-                    </div>
+                    <ion-text v-if="getGroupHeader(group)" v-html="getGroupHeader(group)"></ion-text>
                     <div class="grid grid-cols-12 gap-2">
                       <template v-for="field in getGroupVisibleFields(group.fields)" :key="field">
                         <template v-if="hasDividerBefore(field)">
@@ -95,8 +94,7 @@
                       </AccordionHeader>
                       <AccordionContent class="accordionPanelContentRecordGroup">
 
-                        <div v-if="getGroupHeader(group)" v-html="getGroupHeader(group)">
-                        </div>
+                        <ion-text v-if="getGroupHeader(group)" v-html="getGroupHeader(group)"></ion-text>
                         <div class="grid grid-cols-12 gap-2">
                           <template v-for="field in getGroupVisibleFields(group.fields)" :key="field">
                             <template v-if="hasDividerBefore(field)">
@@ -132,9 +130,7 @@
                 <template v-else-if="getGroupWrapper(group) === 'card'">
                   <Card :ref="'card-' + getGroupName(group)" class="cardRecordGroup">
                     <template #header v-if="getGroupHeader(group)">
-                      <div class="cardRecordGroupHeader">
-                        {{ getGroupHeader(group) }}
-                      </div>
+                      <ion-label class="cardRecordGroupHeader">{{ getGroupHeader(group) }}</ion-label>
                     </template>
                     <template #title v-if="getGroupTitle(group)">
                       <div class="cardRecordGroupTitle" :class="'cardRecordGroupTitle-' + group">
@@ -172,8 +168,7 @@
                 <template v-else>
                   <div>
 
-                    <div v-if="getGroupHeader(group)" v-html="getGroupHeader(group)">
-                    </div>
+                    <ion-text v-if="getGroupHeader(group)" v-html="getGroupHeader(group)"></ion-text>
                     <div class="grid grid-cols-12 gap-2">
                       <template v-for="field in getGroupVisibleFields(group.fields)" :key="field">
                         <template v-if="hasDividerBefore(field)">
@@ -219,11 +214,12 @@
 
 import _vView from '@cupparis-lib/views/_vView.vue'
 import cAction from "../actions/cAction.vue";
+import {IonText,IonNote,IonChip,IonLabel} from '@ionic/vue';
 
 export default {
   name: "v-view",
   extends: _vView,
-  components: { cAction },
+  components: { cAction,IonText,IonNote,IonChip,IonLabel },
 }
 
 </script>
