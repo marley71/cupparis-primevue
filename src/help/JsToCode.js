@@ -97,9 +97,9 @@ export default class JsToCode {
         //return callback(false);
 
         let scriptsName = [
-            'src/help/editorLib/ace2.js',
-            //'src/help/editorLib/ext-beautify.min.js',
-            //'src/help/editorLib/javascript.min.js',
+            new URL('./editorLib/ace2.js', import.meta.url).href,
+            // new URL('./editorLib/ext-beautify.min.js', import.meta.url).href,
+            // new URL('./editorLib/javascript.min.js', import.meta.url).href,
         ]
 
         var __loadScript = function(i) {
@@ -107,7 +107,7 @@ export default class JsToCode {
             let script = document.createElement('script');
             script.id = 'visScript';
             script.type = 'text/javascript';
-            script.src = import.meta.env['VITE_HELP_DIR'] + scriptsName[i]; //scriptsName[i];
+            script.src = scriptsName[i];
             console.debug('src',script.src);
             script.onload = function() {
                 if (i  < scriptsName.length - 1) {

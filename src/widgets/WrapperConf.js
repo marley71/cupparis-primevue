@@ -566,6 +566,9 @@ export default class WrapperConf {
         if (!('emptyMessage' in conf)) {
             conf.emptyMessage = '';
         }
+        if (!('fields' in conf)) {
+            conf.fields = null;
+        }
         return conf;
     }
 

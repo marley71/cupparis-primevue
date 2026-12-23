@@ -224,7 +224,7 @@
 <script>
 import _wHasmany from '@cupparis-lib/widgets/_wHasmany.vue'
 import RulesErrors from "./RulesErrors.vue";
-import HasmanySortButtons from "../../templates/widgets/HasmanySortButtons.vue";
+import HasmanySortButtons from "./HasmanySortButtons.vue";
 import cs from 'cupparis-primevue';
 
 export default {

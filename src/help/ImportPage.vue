@@ -14,7 +14,7 @@
         </template>
         <template #content>
             <div class="w-full">
-                <template v-for="(conf,wName) in importsConf" :key="wName">
+                <template v-for="(conf,wName) in importsConf" :key="wName"> 
                     <router-link class="p-button m-1 p-2" :class="importSelected===wName?'':'p-button-outlined'" :to="'/test2-import/'+wName" >{{ wName }}</router-link>
                 </template>
             </div>
