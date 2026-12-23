@@ -92,6 +92,16 @@ export default {
     watch: {
         widgetSelected() {
             this.setCode();
+        },
+        '$route.params.case'(val) {
+            let wSel = val || null;
+            if (Array.isArray(wSel)) {
+                wSel = wSel.join('/');
+            }
+            if (wSel) {
+                wSel = decodeURI(wSel);
+            }
+            this.widgetSelected = wSel;
         }
     },
     methods: {
@@ -284,7 +294,7 @@ export default {
             <div>
                 <template v-for="(conf,wName) in widgetsConf" :key="wName">
                     <!--                        <a class="p-button m-1 p-1 p-button-outlined" href="javascript:void(0)" @click="wSelected=wName">{{ wName }}</a>-->
-                    <a class="p-button m-1 p-2" :class="widgetSelected===wName?'':'p-button-outlined'" :href="'#/test2-widgets/'+wName" >{{ wName }}</a>
+                    <router-link class="p-button m-1 p-2" :class="widgetSelected===wName?'':'p-button-outlined'" :to="'/test2-widgets/'+wName" >{{ wName }}</router-link>
                 </template>
             </div>
             <hr />

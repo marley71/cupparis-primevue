@@ -15,7 +15,7 @@
         <template #content>
             <div class="w-full">
                 <template v-for="(conf,wName) in importsConf" :key="wName">
-                    <a class="p-button m-1 p-2" :class="importSelected===wName?'':'p-button-outlined'" :href="'#/test2-import/'+wName" >{{ wName }}</a>
+                    <router-link class="p-button m-1 p-2" :class="importSelected===wName?'':'p-button-outlined'" :to="'/test2-import/'+wName" >{{ wName }}</router-link>
                 </template>
             </div>
             <hr />
@@ -110,19 +110,33 @@ export default {
         },
     },
     mounted() {
-        let that = this;
-        let wSel = that.$route.params?(that.$route.params.case || null):null;
-        if (wSel) {
-            wSel = decodeURI(wSel)
-            that.importSelected = wSel;
-            that.importConf = that.importsConf[wSel];
-            that.setCode();
+        this.applyRouteCase(this.$route.params ? this.$route.params.case : null);
+    },
+    watch: {
+        '$route.params.case'(val) {
+            this.applyRouteCase(val);
         }
     },
     beforeUnmount() {
         this.onCodeHide();
     },
     methods : {
+        applyRouteCase(wSel) {
+            let that = this;
+            if (Array.isArray(wSel)) {
+                wSel = wSel.join('/');
+            }
+            if (wSel) {
+                wSel = decodeURI(wSel);
+                that.importSelected = wSel;
+                that.importConf = that.importsConf[wSel];
+                that.setCode();
+                return;
+            }
+            that.importSelected = null;
+            that.importConf = null;
+            that.setCode();
+        },
         setCode() {
             let that = this;
             if (!that.importConf) {

@@ -64,6 +64,16 @@ export default {
     watch: {
         vSelected() {
             this.setCode();
+        },
+        '$route.params.case'(val) {
+            let wSel = val || null;
+            if (Array.isArray(wSel)) {
+                wSel = wSel.join('/');
+            }
+            if (wSel) {
+                wSel = decodeURI(wSel);
+            }
+            this.vSelected = wSel;
         }
     },
     methods:{
@@ -201,7 +211,7 @@ export default {
         <template #content>
             <div class="w-full">
                 <template  v-for="(conf,wName) in viewsConf" :key="wName">
-                    <a class="p-button m-1 p-2" :class="vSelected===wName?'':'p-button-outlined'" :href="'#/test2-views/'+wName" >{{ wName }}</a>
+                    <router-link class="p-button m-1 p-2" :class="vSelected===wName?'':'p-button-outlined'" :to="'/test2-views/'+wName" >{{ wName }}</router-link>
                 </template>
             </div>
             <div class="grid grid-cols-1 overflow-auto mt-3">
